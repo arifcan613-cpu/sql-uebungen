@@ -1,0 +1,13 @@
+
+
+CREATE TABLE film (
+    film_id INT PRIMARY KEY,
+    titel VARCHAR(40),
+    bewertung DECIMAL(2, 1)
+    
+);
+DESCRIBE TABLE film;
+
+ALTER TABLE film ADD erscheinungsjahr INT;
+
+DESCRIBE TABLE film;
