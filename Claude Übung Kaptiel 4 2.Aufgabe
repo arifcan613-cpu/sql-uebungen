@@ -1,0 +1,15 @@
+CREATE TABLE buch (
+    buch_id INT PRIMARY KEY,
+    titel VARCHAR (50),
+    Datum DATE
+    
+);
+DESCRIBE buch;
+
+ALTER TABLE buch ADD seiten INT;
+    
+DESCRIBE buch;
+
+ALTER TABLE buch DROP COLUMN seiten;
+
+DESCRIBE buch;
