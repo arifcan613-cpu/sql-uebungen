@@ -1,0 +1,8 @@
+CREATE TABLE automobile (
+  auto_id INT PRIMARY KEY,
+  marke VARCHAR(30),
+  baujahr INT,
+  preis DECIMAL(7,2)
+);
+
+DESCRIBE automobile;
