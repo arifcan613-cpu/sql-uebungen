@@ -1,0 +1,8 @@
+CREATE TABLE film (
+    film_id INT PRIMARY KEY,
+    titel VARCHAR (40),
+    bewertung DECIMAL (2, 1)
+);
+
+INSERT INTO film VALUES (1,'Titanic', 7.9);
+SELECT * FROM film;
