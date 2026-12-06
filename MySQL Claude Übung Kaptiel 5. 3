@@ -1,0 +1,13 @@
+CREATE TABLE film (
+    film_id INT PRIMARY KEY,
+    titel VARCHAR (40),
+    bewertung DECIMAL(2, 1)
+    
+);
+
+INSERT INTO film (film_id, titel, bewertung) VALUES (1,'Titanic', 7.9);
+INSERT INTO film (film_id, titel, bewertung) VALUES (2,'Inception', 8.8);
+INSERT INTO film (film_id, titel, bewertung) VALUES (3,'Shrek', 7.9);
+INSERT INTO film (film_id, titel) VALUES (4, 'Avatar');
+
+SELECT * FROM film;
