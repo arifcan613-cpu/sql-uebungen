@@ -5,9 +5,9 @@ CREATE TABLE film (
     
 );
 
-INSERT INTO film (film_id, titel, bewertung) VALUES (1,'Titanic', 7.9);
-INSERT INTO film (film_id, titel, bewertung) VALUES (2,'Inception', 8.8);
-INSERT INTO film (film_id, titel, bewertung) VALUES (3,'Shrek', 7.9);
+INSERT INTO film  VALUES (1,'Titanic', 7.9);
+INSERT INTO film  VALUES (2,'Inception', 8.8);
+INSERT INTO film  VALUES (3,'Shrek', 7.9);
 INSERT INTO film (film_id, titel) VALUES (4, 'Avatar');
 INSERT INTO film(titel, film_id) VALUES('Matrix', 5);
 
