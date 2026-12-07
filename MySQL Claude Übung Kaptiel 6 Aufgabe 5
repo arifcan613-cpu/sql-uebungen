@@ -1,0 +1,12 @@
+CREATE TABLE spieler (
+    spieler_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(20) ,
+    tore INT
+    
+);
+
+INSERT INTO spieler(name, tore) VALUES('Hans', 5);
+INSERT INTO spieler(name, tore) VALUES('Peter', 3);
+INSERT INTO spieler(name) VALUES('Jens');
+
+SELECT * FROM spieler;
