@@ -1,0 +1,12 @@
+
+CREATE TABLE spieler (
+    spieler_id INT PRIMARY KEY,
+    name VARCHAR(20) NOT NULL  UNIQUE,
+    tore INT
+    
+);
+
+INSERT INTO spieler VALUES(1, 'Hans', 5);
+INSERT INTO spieler VALUES(2, 'Hans', 8);
+
+SELECT * FROM spieler
