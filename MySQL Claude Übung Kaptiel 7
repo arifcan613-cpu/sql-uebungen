@@ -1,0 +1,30 @@
+CREATE TABLE spieler (
+    spieler_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(30) NOT NULL,
+    verein VARCHAR(30),
+    tore INT DEFAULT 0
+);
+
+INSERT INTO spieler(name, verein, tore) VALUES('Hans', 'Bayern', 5);
+INSERT INTO spieler(name, verein, tore) VALUES('Peter', 'Dortmund', 3);
+INSERT INTO spieler(name, verein, tore) VALUES('Jens', 'Bayern', 8);
+INSERT INTO spieler(name, verein, tore) VALUES('Tim', 'Schalke', 1);
+
+UPDATE spieler
+SET tore = 5
+WHERE spieler_id = 2;
+
+UPDATE spieler
+SET verein = 'FC Bayern'
+WHERE verein = 'Bayern';
+
+UPDATE spieler
+SET verein = 'Dortmund', tore = 4
+WHERE spieler_id = 4 ;
+
+DELETE FROM spieler
+WHERE spieler_id = 2 ;
+
+DELETE FROM spieler
+WHERE tore < 5 ;
+SELECT * FROM spieler;
