@@ -1,0 +1,25 @@
+CREATE TABLE produkt (
+    produkt_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR (40) NOT NULL UNIQUE,
+    preis DECIMAL (5, 2),
+    lager INT DEFAULT 0
+    
+); 
+ALTER TABLE produkt ADD kategorie VARCHAR(20); 
+
+INSERT INTO produkt (name, preis, lager) VALUES ('Maus', 19.99, 50);
+INSERT INTO produkt (name, preis, lager) VALUES ('Tastatur', 49.90, 20);
+INSERT INTO produkt (name, preis) VALUES ('Monitor', 199.00);
+
+UPDATE produkt
+SET preis = 54.90 , lager = 15
+WHERE produkt_id = 2;
+
+UPDATE produkt
+SET kategorie = 'Zubehör'
+WHERE name = 'Maus' OR name = 'Tastatur';
+DELETE FROM produkt
+    
+WHERE lager < 20;
+    
+SELECT * FROM produkt;
