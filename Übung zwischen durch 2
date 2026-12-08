@@ -1,0 +1,20 @@
+CREATE TABLE mitarbeiter (
+    ma_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(30) NOT NULL,
+    email VARCHAR(50) UNIQUE,
+    abteilung VARCHAR (20) DEFAULT 'Neu',
+    gehalt INT
+    
+);
+
+ALTER TABLE mitarbeiter ADD eintrittsdatum DATE;
+
+INSERT INTO mitarbeiter(name, email, abteilung, gehalt) VALUES ('Anna','anna@firma.de', 'Vertrieb', 3200);
+INSERT INTO mitarbeiter(name, email, abteilung, gehalt) VALUES('Ben', 'ben@firma.de', 'IT', 4100);
+INSERT INTO mitarbeiter(name,email) VALUES('Felix', 'felix@firma.de');
+
+UPDATE mitarbeiter
+SET gehalt = 4300
+WHERE ma_id = 2;
+
+SELECT * FROM mitarbeiter;
