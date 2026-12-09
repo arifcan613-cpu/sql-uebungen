@@ -1,0 +1,20 @@
+CREATE TABLE kunde (
+    kunden_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR (30) NOT NULL,
+    telefon VARCHAR (20) UNIQUE,
+    stadt VARCHAR (20) DEFAULT 'Berlin',
+    punkte INT DEFAULT 0
+);
+
+INSERT INTO kunde(name, telefon, stadt, punkte) VALUES ('Lena', '0151-111', 'Hamburg', 120);
+INSERT INTO kunde(name, telefon) VALUES('Omar', '0151-222');
+
+UPDATE kunde
+SET stadt = 'Köln', punkte = 170
+WHERE kunden_id = 1;
+
+
+DELETE FROM kunde
+WHERE punkte < 100;
+
+SELECT * FROM kunde;
