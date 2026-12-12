@@ -1,0 +1,17 @@
+CREATE TABLE tier (
+    tier_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(20) NOT NULL,
+    art VARCHAR(20) DEFAULT 'Hund',
+    alter_jahre INT,
+    chip_nr VARCHAR(10) UNIQUE
+);
+
+INSERT INTO tier(name, art, alter_jahre, chip_nr) VALUES('Bello', 'Hund', 4, 'A100');
+INSERT INTO tier(name, art, alter_jahre, chip_nr) VALUES('Mimi', 'Katze', 2, 'A200');
+INSERT INTO tier(name, art, alter_jahre, chip_nr) VALUES('Rex', 'Hund', 9, 'A300');
+INSERT INTO tier(name, art, alter_jahre, chip_nr) VALUES('Fluffy', 'Hase', 1, 'A400');
+INSERT INTO tier(name, alter_jahre, chip_nr) VALUES('Paul', 3, 'A500');
+
+SELECT * FROM TABLE Tier ;
+
+WHERE alter_jahre <= 2
