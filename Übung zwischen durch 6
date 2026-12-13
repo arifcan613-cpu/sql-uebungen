@@ -1,0 +1,30 @@
+CREATE TABLE mitglied (
+    mitglied_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(30) NOT NULL,
+    ausweis_nr VARCHAR(10) UNIQUE,
+    tarif VARCHAR(15) DEFAULT 'Basic',
+    beitrag DECIMAL(5,2)
+);
+
+INSERT INTO mitglied(name, ausweis_nr, tarif, beitrag) VALUES('Lukas', 'F01', 'Premium', 49.90);
+INSERT INTO mitglied(name, ausweis_nr, tarif, beitrag) VALUES('Sophie', 'F02', 'Basic', 29.90);
+INSERT INTO mitglied(name, ausweis_nr, beitrag) VALUES('Jonas', 'F03', 29.90);
+
+UPDATE mitglied
+SET beitrag = 32.90
+WHERE tarif = 'Basic';
+
+DELETE FROM mitglied
+WHERE tarif = 'Premium' AND beitrag > 40;
+
+ALTER TABLE mitglied ADD email VARCHAR(40) UNIQUE;
+
+UPDATE mitglied
+SET email = 'sophie@mail.de'
+WHERE mitglied_id = 2;
+
+UPDATE mitglied
+SET email = 'sophie@mail.de'
+WHERE mitglied_id = 3;
+
+SELECT * FROM mitglied;
