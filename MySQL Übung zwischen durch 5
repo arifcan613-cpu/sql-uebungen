@@ -1,0 +1,28 @@
+-- create a table
+CREATE TABLE getraenk (
+    getraenk_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR (30) NOT NULL UNIQUE,
+    sorte VARCHAR(30) DEFAULT 'Saft',
+    preis DECIMAL (4 ,2),
+    menge INT DEFAULT 0
+);
+
+INSERT INTO getraenk(name, sorte, preis, menge) VALUES('Cola', 'Limo', 1.99, 40);
+INSERT INTO getraenk(name, sorte, preis, menge) VALUES('Apfelsaft', 'Saft', 2.49, 15);
+INSERT INTO getraenk(name, sorte, preis, menge) VALUES('Wasser', 'Wasser', 0.79, 60);
+INSERT INTO getraenk(name, sorte, preis, menge) VALUES('Orangensaft', 'Saft', 2.99, 8);
+
+UPDATE getraenk
+SET preis = 2.69 , menge = 25
+WHERE getraenk_id = 2;
+
+DELETE FROM getraenk
+WHERE sorte = 'Saft' AND menge < 10;
+
+ALTER TABLE getraenk ADD herkunft VARCHAR(20);
+
+UPDATE getraenk
+SET herkunft = 'USA'
+WHERE getraenk_id = 1;
+
+SELECT * FROM getraenk;
