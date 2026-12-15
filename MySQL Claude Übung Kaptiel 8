@@ -1,0 +1,46 @@
+CREATE TABLE film (
+    film_id INT PRIMARY KEY AUTO_INCREMENT,
+    titel VARCHAR(30) NOT NULL,
+    genre VARCHAR(20),
+    jahr INT,
+    bewertung INT
+);
+
+INSERT INTO film(titel, genre, jahr, bewertung) VALUES('Titanic', 'Drama', 1997, 8);
+INSERT INTO film(titel, genre, jahr, bewertung) VALUES('Shrek', 'Komödie', 2001, 7);
+INSERT INTO film(titel, genre, jahr, bewertung) VALUES('Inception', 'Action', 2010, 9);
+INSERT INTO film(titel, genre, jahr, bewertung) VALUES('Barbie', 'Komödie', 2023, 6);
+INSERT INTO film(titel, genre, jahr, bewertung) VALUES('Joker', 'Drama', 2019, 8);
+
+SELECT titel, bewertung
+FROM film
+WHERE genre <> 'Komödie'
+ORDER BY bewertung DESC
+LIMIT 2;
+
+SELECT titel, bewertung
+FROM film 
+WHERE genre <> 'Komödie'
+ORDER BY bewertung DESC, jahr DESC
+LIMIT 2;
+
+SELECT titel, jahr
+FROM film
+WHERE jahr >= 2000 AND jahr <= 2020
+ORDER BY jahr;
+
+SELECT*
+FROM film
+WHERE genre IN ('Drama', 'Action') AND bewertung >=8
+ORDER BY titel;
+
+SELECT titel
+FROM film
+ORDER BY jahr DESC
+LIMIT 3;
+
+SELECT titel, genre, jahr
+FROM film
+WHERE genre <> 'Drama' and jahr < 2015
+ORDER BY bewertung DESC
+LIMIT 2;
