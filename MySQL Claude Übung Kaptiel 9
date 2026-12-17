@@ -1,0 +1,33 @@
+CREATE TABLE lehrer(
+    lehrer_id INT PRIMARY KEY,
+    name VARCHAR (30),
+    klasse_id INT
+);
+
+CREATE TABLE klasse(
+    klasse_id INT PRIMARY Key,
+    bezeichnung VARCHAR (10),
+    klassenlehrer_id INT,
+    FOREIGN KEY (klassenlehrer_id) REFERENCES lehrer(lehrer_id)
+);
+
+ALTER TABLE lehrer
+ADD FOREIGN KEY (klasse_id)
+REFERENCES klasse(klasse_id);
+
+INSERT INTO lehrer VALUES (1, 'Frau Kraus', NULL);
+INSERT INTO lehrer VALUES (2, 'Herr Brandt', NULL);
+
+INSERT INTO klasse VALUES (5, '7a', 1);
+INSERT INTO klasse VALUES (6, '7b', 2);
+
+UPDATE lehrer
+SET klasse_id = 5
+WHERE lehrer_id = 1;
+
+UPDATE lehrer
+SET klasse_id = 6
+WHERE lehrer_id = 2;
+
+SELECT * FROM lehrer;
+SELECT * FROM klasse;
