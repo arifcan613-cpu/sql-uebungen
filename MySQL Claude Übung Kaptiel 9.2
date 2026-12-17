@@ -1,0 +1,45 @@
+-- create a table
+CREATE TABLE kunde(
+    kunden_id INT PRIMARY KEY,
+    name VARCHAR (30) NOT NULL
+);
+
+DESCRIBE kunde;
+
+CREATE TABLE produkt (
+    produkt_id INT PRIMARY KEY,
+    bezeichnung VARCHAR (40) NOT NULL,
+    preis DECIMAL (5, 2)
+);
+
+DESCRIBE produkt;
+
+CREATE TABLE warenkorb(
+    kunden_id INT, 
+    produkt_id INT, 
+    menge INT DEFAULT 1,
+    PRIMARY KEY (kunden_id, produkt_id),
+    FOREIGN KEY (kunden_id) REFERENCES kunde(kunden_id),
+    FOREIGN KEY (produkt_id) REFERENCES produkt(produkt_id)
+);
+
+DESCRIBE warenkorb;
+
+INSERT INTO kunde VALUES (1,'Lisa');
+INSERT INTO kunde VALUES (2,'Tom');
+
+
+INSERT INTO produkt VALUES ( 100, 'Maus', 19.99);
+INSERT INTO produkt VALUES (200, 'Tastatur', 49.90);
+INSERT INTO produkt VALUES (300,'Monitor', 199.00);
+
+INSERT INTO warenkorb VALUES (1, 100, 2);
+INSERT INTO warenkorb(kunden_id, produkt_id) VALUES (1, 300);
+INSERT INTO warenkorb VALUES (2, 100, 1);
+INSERT INTO warenkorb VALUES (2, 200, 3);
+
+UPDATE warenkorb
+SET menge = 1
+WHERE kunden_id = 2 AND produkt_id = 200 ;
+
+SELECT*FROM warenkorb;
