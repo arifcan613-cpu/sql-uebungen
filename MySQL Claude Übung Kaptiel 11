@@ -1,0 +1,37 @@
+CREATE TABLE mitarbeiter (
+    ma_id INT PRIMARY KEY,
+    vorname VARCHAR (20),
+    geschlecht VARCHAR(1),
+    gehalt INT,
+    abteilung VARCHAR(20),
+    chef_id INT
+);
+
+INSERT INTO mitarbeiter VALUES (1, 'Lena','F', 90000, 'Vertrieb', NULL);
+INSERT INTO mitarbeiter VALUES (2, 'Jonas','M', 50000, 'Vertrieb', 1);
+INSERT INTO mitarbeiter VALUES (3, 'Mia','F', 45000, 'IT', 1);
+INSERT INTO mitarbeiter VALUES (4, 'Paul','M', 60000, 'IT', 1);
+INSERT INTO mitarbeiter VALUES (5, 'Sara','F', 40000, 'IT', 4);
+INSERT INTO mitarbeiter VALUES (6, 'Tim','M', 55000, 'Marketing', 1);
+
+SELECT COUNT(ma_id)
+FROM mitarbeiter;
+
+SELECT COUNT(chef_id)
+FROM mitarbeiter;
+
+SELECT AVG(gehalt)
+FROM mitarbeiter;
+
+SELECT SUM(gehalt)
+FROM mitarbeiter
+WHERE abteilung = 'IT';
+
+SELECT COUNT(ma_id), abteilung
+FROM mitarbeiter
+GROUP BY abteilung;
+
+SELECT AVG(gehalt) AS durchschnitt, geschlecht
+FROM mitarbeiter
+GROUP BY geschlecht
+ORDER BY durchschnitt DESC;
