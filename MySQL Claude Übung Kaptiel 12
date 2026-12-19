@@ -1,0 +1,39 @@
+CREATE TABLE kontakt (
+    kontakt_id INT PRIMARY KEY,
+    name VARCHAR (30),
+    firma VARCHAR (40),
+    email VARCHAR (40),
+    geburstag DATE
+    
+);
+INSERT INTO kontakt VALUES(1, 'Anna Berger', 'Berger GmbH', 'anna@berger.de', '1990-03-12');
+INSERT INTO kontakt VALUES(2, 'Alex Huber', 'Huber und Söhne GmbH', 'alex@huber.com', '1985-10-05');
+INSERT INTO kontakt VALUES(3, 'Ben Albrecht', 'Stadtschule Nord', 'ben@schule.de', '1992-10-21');
+INSERT INTO kontakt VALUES(4, 'Clara Adam', 'Adam Consulting', 'clara@adam.com', '1978-07-30');
+INSERT INTO kontakt VALUES(5, 'Max Meier', 'Musikschule Meier', 'max@musik.de', '2001-03-02');
+INSERT INTO kontakt VALUES(6, 'Lea Kraft', 'Kraft AG', 'lea@kraft.de', '1995-12-24');
+
+SELECT* 
+FROM kontakt
+WHERE name LIKE 'a%';
+
+SELECT*
+FROM kontakt
+WHERE firma LIKE '%GmbH';
+
+SELECT name, firma
+FROM kontakt
+WHERE firma LIKE '%schule%';
+
+SELECT name, email
+FROM kontakt
+WHERE email LIKE '%com';
+
+SELECT name, geburstag 
+FROM kontakt
+WHERE geburstag LIKE '____-10-%';
+
+SELECT*
+FROM kontakt
+WHERE name LIKE '_l%'
+ORDER BY name;
