@@ -1,0 +1,42 @@
+-- create a table
+CREATE TABLE employee (
+    emp_id INT PRIMARY KEY,
+    first_name VARCHAR(20),
+    last_name VARCHAR (20),
+    sex VARCHAR (1),
+    salary INT,
+    branch_id INT
+);
+
+INSERT INTO employee VALUES(100, 'Lena', 'Wolf', 'F', 250000, 1);
+INSERT INTO employee VALUES(101, 'Jonas', 'Becker', 'M', 110000, 1);
+INSERT INTO employee VALUES(102, 'Mia', 'Schulz', 'F', 75000, 2);
+INSERT INTO employee VALUES(103, 'Paul', 'Becker', 'M', 63000, 2);
+INSERT INTO employee VALUES(104, 'Sara', 'Klein', 'F', 55000, 2);
+INSERT INTO employee VALUES(105, 'Tim', 'Wolf', 'M', 69000, 3);
+INSERT INTO employee VALUES(106, 'Anna', 'Huber', 'F', 65000, 3);
+
+SELECT *
+FROM employee
+ORDER BY salary DESC;
+
+SELECT *
+FROM employee
+ORDER BY sex, first_name, last_name;
+
+SELECT*
+FROM employee
+ORDER BY salary
+LIMIT 3;
+
+SELECT first_name AS vorname, last_name AS nachname
+FROM employee;
+
+SELECT DISTINCT branch_id
+FROM employee;
+
+SELECT first_name AS name, salary AS gehalt
+FROM employee
+WHERE sex = 'F'
+ORDER BY gehalt DESC
+LIMIT 2;
