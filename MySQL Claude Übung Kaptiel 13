@@ -1,0 +1,56 @@
+CREATE TABLE mitarbeiter (
+    ma_id INT PRIMARY KEY,
+    name VARCHAR (30),
+    stadt VARCHAR (20),
+    gehalt INT
+);
+
+CREATE TABLE kunde (
+    kunden_id INT PRIMARY KEY,
+    name VARCHAR (30),
+    stadt VARCHAR (20),
+    umsatz INT
+);
+
+INSERT INTO mitarbeiter VALUES(1, 'Lena', 'Berlin', 60000);
+INSERT INTO mitarbeiter VALUES(2, 'Jonas', 'Hamburg', 45000);
+INSERT INTO mitarbeiter VALUES(3, 'Mia', 'Berlin', 50000);
+
+INSERT INTO kunde VALUES(1, 'Anna', 'München', 12000);
+INSERT INTO kunde VALUES(2, 'Tom', 'Hamburg', 8000);
+INSERT INTO kunde VALUES(3, 'Lisa', 'Köln', 15000);
+
+SELECT name
+FROM mitarbeiter
+UNION
+SELECT name
+FROM kunde;
+
+SELECT name AS person, gehalt AS betrag, 'Angestellter' AS quelle
+FROM mitarbeiter
+UNION
+SELECT name, umsatz, 'Kunde'
+FROM kunde
+ORDER BY betrag DESC;
+
+SELECT name
+FROM mitarbeiter
+WHERE stadt = 'Berlin'
+UNION
+SELECT name
+FROM mitarbeiter
+WHERE gehalt < 50000;
+
+SELECT name
+FROM mitarbeiter
+WHERE stadt = 'Berlin'
+UNION
+SELECT name
+FROM kunde
+WHERE stadt = 'Hamburg'
+UNION
+SELECT name
+FROM kunde
+WHERE umsatz > 14000
+ORDER BY name
+LIMIT 3;
