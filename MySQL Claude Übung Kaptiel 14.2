@@ -1,0 +1,66 @@
+-- create a table
+CREATE TABLE autor (
+    autor_id INT PRIMARY KEY,
+    name VARCHAR (40)
+);
+
+CREATE TABLE buch(
+    buch_id INT PRIMARY KEY,
+    titel VARCHAR (40),
+    preis INT,
+    autor_id INT,
+    FOREIGN KEY (autor_id) REFERENCES autor(autor_id)
+);
+
+INSERT INTO autor VALUES(1, 'Goethe');
+INSERT INTO autor VALUES(2, 'Rowling');
+INSERT INTO autor VALUES(3, 'Tolkien');
+INSERT INTO autor VALUES(4, 'Kafka');
+
+INSERT INTO buch VALUES(1, 'Faust', 12, 1);
+INSERT INTO buch VALUES(2, 'Harry Potter', 20, 2);
+INSERT INTO buch VALUES(3, 'Der Hobbit', 15, 3);
+INSERT INTO buch VALUES(4, 'Herr der Ringe', 25, 3);
+INSERT INTO buch VALUES(5, 'Anonymes Tagebuch', 8, NULL);
+
+SELECT buch.titel, autor.name
+FROM buch
+JOIN autor
+on buch.autor_id = autor.autor_id;
+
+SELECT buch.titel, autor.name
+FROM buch
+LEFT JOIN autor
+on buch.autor_id = autor.autor_id;
+
+SELECT buch.titel, autor.name
+FROM buch
+RIGHT JOIN autor
+on buch.autor_id = autor.autor_id;
+
+
+SELECT buch.titel, autor.name
+FROM buch
+LEFT JOIN autor
+on buch.autor_id = autor.autor_id
+    
+UNION
+    
+SELECT buch.titel, autor.name
+FROM buch
+RIGHT JOIN autor
+on buch.autor_id = autor.autor_id;
+
+SELECT buch.preis, buch.titel
+FROM buch
+JOIN autor
+ON buch.autor_id = autor.autor_id
+WHERE autor.name = 'Tolkien'
+ORDER BY buch.preis DESC;
+
+
+SELECT autor.name AS autor, COUNT(buch.buch_id) AS anzahl
+FROM buch
+RIGHT JOIN autor
+ON buch.autor_id = autor.autor_id
+GROUP BY autor.name;
