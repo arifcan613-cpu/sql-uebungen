@@ -1,0 +1,64 @@
+CREATE TABLE trainer (
+  trainer_id INT PRIMARY KEY,
+  name VARCHAR (30) NOT NULL
+  
+);
+
+CREATE TABLE kurs (
+  kurs_id INT PRIMARY KEY,
+  name VARCHAR (30),
+  preis INT,
+  trainer_id INT,
+  FOREIGN KEY (trainer_id) REFERENCES trainer(trainer_id)
+ 
+  );
+  
+INSERT INTO trainer VALUES (1, 'Marco');
+INSERT INTO trainer VALUES (2, 'Julia');
+INSERT INTO trainer VALUES (3, 'Ali');
+INSERT INTO trainer VALUES (4, 'Nina');
+
+INSERT INTO kurs VALUES (10, 'Boxen', 20, 1);
+INSERT INTO kurs VALUES (20, 'Yoga', 15, 2);
+INSERT INTO kurs VALUES (30, 'Spinning', 12, 2);
+INSERT INTO kurs VALUES (40, 'Pilates', 18, 3);
+INSERT INTO kurs VALUES (50, 'Schwimmen', 10, NULL);
+
+SELECT trainer.name, kurs.name
+FROM trainer
+LEFT JOIN kurs
+ON trainer.trainer_id = kurs.trainer_id;
+
+SELECT trainer.name, kurs.name
+FROM kurs
+RIGHT JOIN trainer
+ON trainer.trainer_id = kurs.trainer_id;
+
+SELECT COUNT(kurs.name) AS anzahl, trainer.name AS trainer 
+FROM trainer
+LEFT JOIN kurs
+ON trainer.trainer_id = kurs.trainer_id
+GROUP BY trainer ;
+
+SELECT SUM(kurs.preis) AS summe, trainer.name AS trainer
+FROM trainer
+JOIN kurs
+ON trainer.trainer_id = kurs.trainer_id
+GROUP BY trainer
+ORDER BY summe DESC;
+
+SELECT kurs.name, kurs.preis
+FROM trainer
+JOIN kurs
+ON trainer.trainer_id = kurs.trainer_id
+WHERE trainer.name = 'Julia'
+ORDER BY kurs.preis DESC;
+
+SELECT trainer.name AS trainer, SUM(kurs.preis) AS summe
+FROM trainer
+JOIN kurs
+ON trainer.trainer_id = kurs.trainer_id
+WHERE kurs.preis > 12
+GROUP BY trainer
+ORDER BY summe DESC
+LIMIT 2;
