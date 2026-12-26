@@ -1,0 +1,49 @@
+CREATE TABLE kategorie (
+    kategorie_id INT PRIMARY KEY,
+    name VARCHAR(20) NOT NUll UNIQUE 
+);
+
+CREATE TABLE spiel (
+    spiel_id INT PRIMARY KEY AUTO_INCREMENT,
+    titel VARCHAR(40) NOT NULL,
+    preis DECIMAL (5, 2),
+    lager INT DEFAULT 0,
+    kategorie_id INT,
+    FOREIGN KEY (kategorie_id) REFERENCES kategorie(kategorie_id)
+);
+
+INSERT INTO kategorie VALUES (1, 'Brettspiel');
+INSERT INTO kategorie VALUES (2, 'Kartenspiel');
+INSERT INTO kategorie VALUES (3, 'Videospiel');
+INSERT INTO kategorie VALUES (4, 'Puzzle');
+
+INSERT INTO spiel (titel, preis, lager, kategorie_id) VALUES ('Catan', 29.99, 12, 1);
+INSERT INTO spiel (titel, preis, lager, kategorie_id) VALUES ('Monopoly', 34.99, 5, 1);
+INSERT INTO spiel (titel, preis, lager, kategorie_id) VALUES ('Uno', 8.99, 30, 2);
+INSERT INTO spiel (titel, preis, kategorie_id) VALUES ('Skat', 4.99, 2);
+INSERT INTO spiel (titel, preis, lager, kategorie_id) VALUES ('Zelda', 59.99, 8, 3);
+INSERT INTO spiel (titel, preis, lager, kategorie_id) VALUES ('Mystery Box', 15.00, 3, NULL);
+
+UPDATE spiel
+SET preis = 49.99, lager = 6
+WHERE spiel_id = 5 ;
+
+DELETE FROM spiel
+WHERE preis < 10 AND lager < 10;
+
+SELECT*
+FROM spiel;
+
+SELECT spiel.titel, spiel.preis AS kosten
+FROM spiel
+WHERE spiel.titel LIKE '%o%'
+
+ORDER BY kosten DESC
+LIMIT 2;
+
+SELECT COUNT(spiel.titel) AS anzahl, kategorie.name AS kategorie
+FROM kategorie
+LEFT JOIN spiel
+ON spiel.kategorie_id = kategorie.kategorie_id
+GROUP BY kategorie
+ORDER BY anzahl DESC;
