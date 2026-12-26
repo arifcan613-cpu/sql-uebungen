@@ -1,0 +1,66 @@
+CREATE TABLE verein (
+    verein_id INT PRIMARY KEY,
+    name VARCHAR (30) NOT NULL
+    
+);
+
+CREATE TABLE spieler (
+    spieler_id INT PRIMARY KEY,
+    name VARCHAR (30) NOT NULL,
+    tore INT DEFAULT 0,
+    verein_id INT,
+    FOREIGN KEY(verein_id) REFERENCES verein(verein_id)
+);
+
+INSERT INTO verein VALUES (1, 'Adler');
+INSERT INTO verein VALUES (2, 'Falken');
+INSERT INTO verein VALUES (3, 'Wölfe');
+INSERT INTO verein VALUES (4, 'Bären');
+
+INSERT INTO spieler VALUES (10, 'Tim', 8, 1);
+INSERT INTO spieler VALUES (20, 'Ben', 5, 1);
+INSERT INTO spieler VALUES (30, 'Leo', 12, 2);
+INSERT INTO spieler VALUES (40, 'Max', 3, 3);
+INSERT INTO spieler VALUES (50, 'Jan', 6, 3);
+INSERT INTO spieler VALUES (60, 'Tom', 4, 3);
+INSERT INTO spieler VALUES (70, 'Kai', 7, NULL);
+
+SELECT verein.name, spieler.name
+FROM verein
+RIGHT JOIN spieler
+ON verein.verein_id = spieler.verein_id;
+
+SELECT verein.name AS verein, COUNT(spieler.name) AS anzahl
+FROM verein
+LEFT JOIN spieler
+ON verein.verein_id = spieler.verein_id
+GROUP BY verein;
+
+SELECT verein.name AS verein, SUM(spieler.tore) AS tore_gesamt
+FROM verein
+JOIN spieler
+ON verein.verein_id = spieler.verein_id
+GROUP BY verein.name
+ORDER BY tore_gesamt DESC;
+
+SELECT spieler.name, spieler.tore
+FROM verein
+JOIN spieler
+ON verein.verein_id = spieler.verein_id
+WHERE verein.name = 'Wölfe' AND spieler.tore > 3
+ORDER SELECT verein.name AS verein, COUNT(spieler.name) AS anzahl, SUM(spieler.tore) AS tore_gesamt
+FROM verein
+LEFT JOIN spieler
+ON verein.verein_id = spieler.verein_id
+GROUP BY verein
+ORDER BY anzahl DESC;
+BY spieler.tore DESC;
+
+SELECT verein.name AS verein, AVG(spieler.tore) AS durchscnitt
+FROM verein
+JOIN spieler
+ON verein.verein_id = spieler.verein_id
+GROUP BY verein
+ORDER BY durchscnitt DESC
+LIMIT 1;
+
